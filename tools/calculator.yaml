@@ -1,0 +1,37 @@
+name: calculator
+description: >
+  Evaluate a basic math expression. Example: '2 + 2 * 10'.
+  Supports standard arithmetic operators (+, -, *, /) and parentheses.
+  Runs in a sandboxed environment with no access to builtins.
+version: 1.0.0
+
+input_schema:
+  type: object
+  properties:
+    expression:
+      type: string
+      description: >
+        A mathematical expression to evaluate, e.g. '2 + 2 * 10' or '(3 + 5) / 2'.
+        Standard Python arithmetic syntax is supported.
+  required:
+    - expression
+
+output_schema:
+  type: object
+  properties:
+    result:
+      type: string
+      description: >
+        The numeric result of the expression as a string, or an error message
+        prefixed with 'Error:' if the expression is invalid.
+
+implementation:
+  type: script
+  path: calculator.py
+  runtime: python3
+  timeout: 10
+
+annotations:
+  requires_confirmation: false
+  read_only: true
+  cost: low

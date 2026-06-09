@@ -1,0 +1,38 @@
+spec_version: "0.1.0"
+name: single-agent-langraph
+version: 1.0.0
+description: >
+  A helpful general-purpose assistant that uses a ReAct loop to reason and invoke
+  tools (calculator, word-count) when relevant to answer user queries accurately.
+
+model:
+  preferred: openai:gpt-4o
+  fallback:
+    - openai:gpt-4o-mini
+  constraints:
+    temperature: 0
+
+runtime:
+  max_turns: 50
+
+skills:
+  - general-assistant
+
+tools:
+  - calculator
+  - word-count
+
+env:
+  OPENAI_API_KEY:
+    required: true
+    description: OpenAI API key for the chat model
+  OPENAI_MODEL:
+    required: false
+    default: gpt-4o
+    description: Override the default OpenAI model (default: gpt-4o)
+
+tags:
+  - general-purpose
+  - math
+  - text-analysis
+  - react-loop

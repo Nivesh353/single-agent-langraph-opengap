@@ -1,0 +1,35 @@
+name: word-count
+description: >
+  Count the number of words in a text string.
+  Words are determined by splitting on whitespace (Python str.split() semantics).
+version: 1.0.0
+
+input_schema:
+  type: object
+  properties:
+    text:
+      type: string
+      description: >
+        The text string whose words should be counted.
+        Word boundaries are whitespace characters (spaces, tabs, newlines).
+  required:
+    - text
+
+output_schema:
+  type: object
+  properties:
+    result:
+      type: string
+      description: >
+        The number of words in the text, returned as a string integer (e.g. "42").
+
+implementation:
+  type: script
+  path: word-count.py
+  runtime: python3
+  timeout: 10
+
+annotations:
+  requires_confirmation: false
+  read_only: true
+  cost: low
